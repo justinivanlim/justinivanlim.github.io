@@ -91,6 +91,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* 6-item practical discernment checklist progress and live reflection takeaway */
+  const TAKEAWAYS = {
+    empty: "Select any discernment standard above to reflect on where an online-born relationship stands.",
+    early: "A healthy relationship cannot stay hidden behind avatars or run on escapism and dependency, which M. Scott Peck warns is a form of \"anti-love\" that traps people instead of freeing them.",
+    mid: "Never knowing everything about another person is simply part of the human condition, regardless of whether two people meet in a game or in person.",
+    full: "Because every human partner remains a mystery who can never be fully known in advance, trust comes from choosing faithful, unmasked commitment to another person's true self, rather than demanding risk-free certainty or rejecting online beginnings."
+  };
+
   const updateChecklist = () => {
     if (!progressBar || !countLabel || !takeaway) return;
     const total = checkboxes.length;
@@ -105,13 +112,13 @@ document.addEventListener("DOMContentLoaded", () => {
     countLabel.textContent = `${checked} of ${total} checked`;
 
     if (checked === 0) {
-      takeaway.textContent = "Select any statement above to preview how reflection feedback updates here.";
+      takeaway.textContent = TAKEAWAYS.empty;
     } else if (checked < 3) {
-      takeaway.textContent = "Early reflection checkpoint placeholder: a few habits are marked for closer attention.";
+      takeaway.textContent = TAKEAWAYS.early;
     } else if (checked < total) {
-      takeaway.textContent = "Midpoint reflection checkpoint placeholder: several habits are active in your review.";
+      takeaway.textContent = TAKEAWAYS.mid;
     } else {
-      takeaway.textContent = "Full reflection checkpoint placeholder: all six discernment prompts are checked.";
+      takeaway.textContent = TAKEAWAYS.full;
     }
   };
 

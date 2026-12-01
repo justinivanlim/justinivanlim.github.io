@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This directory inside the `justinivanlim.github.io` repository hosts the GitHub Pages site for the Theology 13 narrative output at https://justinivanlim.github.io/theo-13-narrative/. The site is currently in a work-in-progress layout stage using *Lorem ipsum* placeholder text while the final student-authored narrative is being prepared.
+This directory inside the `justinivanlim.github.io` repository hosts the GitHub Pages site for the Theology 13 narrative output at https://justinivanlim.github.io/theo-13-narrative/. The site presents the student-authored counter-narrative on online gaming relationships in an interactive hybrid editorial layout.
 
 ## Authorship & AI-Assistance Disclosure
 
@@ -14,7 +14,7 @@ This directory inside the `justinivanlim.github.io` repository hosts the GitHub 
 
 ```text
 theo-13-narrative/
-├── index.html   Semantic HTML5 hybrid editorial layout (work-in-progress placeholder)
+├── index.html   Semantic HTML5 hybrid editorial layout with student-authored narrative
 ├── styles.css   Layered CSS rules, typography scale, dark/light tokens, and print styles
 ├── script.js    Theme toggle, popover focus return, and discernment checklist state
 └── README.md    Project documentation and authorship disclosure
