@@ -1,60 +1,262 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Work-in-progress layout draft for the Theology 13 student-authored narrative.">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Work-in-progress hybrid layout draft for the Theology 13 student-authored narrative.">
   <title>Work in progress | Theology 13 Narrative</title>
+  <script>
+    try {
+      const saved = localStorage.getItem("theo13-theme");
+      const mode = saved === "light" || saved === "dark" ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", mode);
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", mode);
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#narrative-title">Skip to narrative</a>
+<body>
+  <a href="#thread-title" class="skip-link visually-hidden">Skip to thread</a>
 
-  <header class="site-header">
-    <a class="site-title" href="#top">Theology 13 Narrative</a>
-    <nav aria-label="Narrative parts">
-      <ul class="nav-list">
-        <li><a href="#part-1">Part I</a></li>
-        <li><a href="#part-2">Part II</a></li>
-        <li><a href="#part-3">Part III</a></li>
-      </ul>
-    </nav>
+  <header class="channel-header">
+    <div class="header-inner">
+      <a href="#thread" class="masthead-wordmark">Theology 13 Narrative</a>
+
+      <nav class="channel-nav" aria-label="Thread sections">
+        <a href="#thread">Thread</a>
+        <a href="#reframe">Reframe</a>
+        <a href="#flags">Flags</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+
+      <fieldset class="segmented-control theme-switch">
+        <legend class="visually-hidden">Color theme</legend>
+        <input type="radio" name="theme-mode" id="theme-dark" value="dark" checked>
+        <label for="theme-dark">Dark</label>
+        <input type="radio" name="theme-mode" id="theme-light" value="light">
+        <label for="theme-light">Light</label>
+      </fieldset>
+    </div>
   </header>
 
-  <main class="site-main">
-    <article class="narrative">
-      <header class="article-header">
-        <h1 id="narrative-title" tabindex="-1">Work in progress: Narrative title placeholder</h1>
-        <p class="article-subtitle">This page is an active layout draft awaiting the student-authored narrative text.</p>
-      </header>
+  <main class="thread-lane">
+    <article class="thread-sheet" aria-labelledby="thread-title">
+      <section id="thread" class="thread-section lead-post">
+        <h1 id="thread-title" class="post-title" tabindex="-1">Work in progress: Thread title placeholder</h1>
+        <p class="post-meta">Posted by Group Placeholder · Updated December 2026 · Active hybrid layout draft</p>
 
-      <section class="narrative-section" id="part-1">
-        <h2>Part I: Section heading placeholder</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          <button type="button" class="mention-trigger" popovertarget="note-dignity">@note-dignity</button>
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+        </p>
+
+        <p>
+          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+          <button type="button" class="mention-trigger" popovertarget="note-conscience">@note-conscience</button>
+          Curabitur pretium tincidunt lacus, nulla gravida orci a odio in hac habitasse platea dictumst.
+          <button type="button" class="mention-trigger" popovertarget="note-friendship">@note-friendship</button>
+        </p>
+
+        <div id="note-dignity" class="note-popover" popover="auto" role="note" aria-labelledby="note-dignity-title">
+          <div class="popover-header">
+            <p id="note-dignity-title" class="popover-title">Theology reference placeholder: Dignity</p>
+            <button type="button" class="popover-close" popovertarget="note-dignity" popovertargetaction="hide" aria-label="Close dignity note">Close</button>
+          </div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero sed cursus ante dapibus diam, sed nisi nulla quis sem at nibh elementum imperdiet.</p>
+        </div>
+
+        <div id="note-conscience" class="note-popover" popover="auto" role="note" aria-labelledby="note-conscience-title">
+          <div class="popover-header">
+            <p id="note-conscience-title" class="popover-title">Theology reference placeholder: Conscience</p>
+            <button type="button" class="popover-close" popovertarget="note-conscience" popovertargetaction="hide" aria-label="Close conscience note">Close</button>
+          </div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lacinia arcu eget nulla class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+        </div>
+
+        <div id="note-friendship" class="note-popover" popover="auto" role="note" aria-labelledby="note-friendship-title">
+          <div class="popover-header">
+            <p id="note-friendship-title" class="popover-title">Theology reference placeholder: Friendship</p>
+            <button type="button" class="popover-close" popovertarget="note-friendship" popovertargetaction="hide" aria-label="Close friendship note">Close</button>
+          </div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo cursus magna vel scelerisque nisl consectetur et, donec sed odio dui.</p>
+        </div>
       </section>
 
-      <section class="narrative-section" id="part-2">
-        <h2>Part II: Section heading placeholder</h2>
-        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-        <blockquote>
-          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        </blockquote>
-        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+      <section id="reframe" class="thread-section reframe-section" aria-labelledby="reframe-heading">
+        <h2 id="reframe-heading">Old take vs. new narrative</h2>
+        <p class="section-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+        <div class="reframe-switcher">
+          <fieldset class="segmented-control reframe-control">
+            <legend class="visually-hidden">Narrative framing view</legend>
+            <input type="radio" name="narrative-frame" id="frame-old" value="old" checked>
+            <label for="frame-old">The old take</label>
+            <input type="radio" name="narrative-frame" id="frame-new" value="new">
+            <label for="frame-new">The new narrative</label>
+          </fieldset>
+
+          <div class="reframe-panel panel-old">
+            <h3 class="panel-heading">The old take</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.</p>
+          </div>
+
+          <div class="reframe-panel panel-new">
+            <h3 class="panel-heading">The new narrative</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna. Aenean lacinia bibendum nulla sed consectetur.</p>
+          </div>
+        </div>
       </section>
 
-      <section class="narrative-section" id="part-3">
-        <h2>Part III: Section heading placeholder</h2>
-        <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.</p>
-        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa.</p>
+      <section id="flags" class="thread-section flags-section" aria-labelledby="flags-heading">
+        <h2 id="flags-heading">Green flags vs. red flags</h2>
+        <p class="section-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Filter by theme to compare paired relational habits side by side.</p>
+
+        <div class="flags-module">
+          <fieldset class="segmented-control flags-filter">
+            <legend class="visually-hidden">Filter flags by theme</legend>
+            <input type="radio" name="flag-lens" id="lens-all" value="all" checked>
+            <label for="lens-all">All</label>
+            <input type="radio" name="flag-lens" id="lens-dignity" value="dignity">
+            <label for="lens-dignity">Dignity</label>
+            <input type="radio" name="flag-lens" id="lens-conscience" value="conscience">
+            <label for="lens-conscience">Conscience</label>
+            <input type="radio" name="flag-lens" id="lens-friendship" value="friendship">
+            <label for="lens-friendship">Friendship</label>
+          </fieldset>
+
+          <div class="flags-grid">
+            <div class="flags-column-headers" aria-hidden="true">
+              <span class="col-head col-head-green"><span class="flag-marker">+</span> Green flags</span>
+              <span class="col-head col-head-red"><span class="flag-marker">x</span> Red flags</span>
+            </div>
+
+            <div class="flag-pair" data-lens="dignity">
+              <div class="flag-cell flag-green">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Dignity placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.</p>
+              </div>
+              <div class="flag-cell flag-red">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Dignity placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam pellentesque ornare sem.</p>
+              </div>
+            </div>
+
+            <div class="flag-pair" data-lens="conscience">
+              <div class="flag-cell flag-green">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Conscience placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum.</p>
+              </div>
+              <div class="flag-cell flag-red">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Conscience placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum.</p>
+              </div>
+            </div>
+
+            <div class="flag-pair" data-lens="friendship">
+              <div class="flag-cell flag-green">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Friendship placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo cursus magna vel scelerisque nisl.</p>
+              </div>
+              <div class="flag-cell flag-red">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Friendship placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient.</p>
+              </div>
+            </div>
+
+            <div class="flag-pair" data-lens="dignity">
+              <div class="flag-cell flag-green">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Presence placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur tortor pellentesque nibh aenean quam in scelerisque.</p>
+              </div>
+              <div class="flag-cell flag-red">
+                <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Presence placeholder</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ut ligula vel nunc egestas porttitor morbi lectus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="thread-section quote-section" aria-label="Attributed quotation">
+        <figure class="quote-block">
+          <blockquote>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+          </blockquote>
+          <figcaption>Placeholder Author, <cite>Placeholder Work Title</cite></figcaption>
+        </figure>
+      </section>
+
+      <section id="checklist" class="thread-section checklist-section" aria-labelledby="checklist-heading">
+        <h2 id="checklist-heading">Practical discernment checklist</h2>
+        <p class="section-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Select items below to test progress tracking and live feedback.</p>
+
+        <fieldset class="checklist-fieldset">
+          <legend class="visually-hidden">Discernment reflection items</legend>
+
+          <div class="check-row">
+            <input type="checkbox" id="check-1" class="check-input">
+            <label for="check-1">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</label>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="check-2" class="check-input">
+            <label for="check-2">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</label>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="check-3" class="check-input">
+            <label for="check-3">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</label>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="check-4" class="check-input">
+            <label for="check-4">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</label>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="check-5" class="check-input">
+            <label for="check-5">Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare.</label>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="check-6" class="check-input">
+            <label for="check-6">Maecenas faucibus mollis interdum, morbi leo risus porta ac consectetur ac.</label>
+          </div>
+        </fieldset>
+
+        <div class="checklist-status">
+          <div class="progress-header">
+            <label for="checklist-progress" class="progress-label">Reflection progress</label>
+            <span id="checklist-count" class="progress-count">0 of 6 checked</span>
+          </div>
+          <progress id="checklist-progress" value="0" max="6"></progress>
+          <div class="status-footer">
+            <p id="checklist-takeaway" class="takeaway-text" aria-live="polite">Select any statement above to preview how reflection feedback updates here.</p>
+            <button type="button" id="checklist-reset" class="reset-button">Reset checklist</button>
+          </div>
+        </div>
+
+        <details class="mentor-reply">
+          <summary>Reading this for a friend?</summary>
+          <div class="reply-thread">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder guidance for peers, older siblings, and young mentors walking alongside someone navigating online spaces.</p>
+            <p>Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec id elit non mi porta gravida at eget metus.</p>
+          </div>
+        </details>
       </section>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <p class="footer-colophon">Work in progress. All narrative content is solely authored by the students; AI tools are used solely to assist with website structure and presentation.</p>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <p>Work in progress. All written content, theological reflection, visual direction, and core messaging belong to the student group, while AI tools handle technical implementation only.</p>
+    </div>
   </footer>
 </body>
 </html>

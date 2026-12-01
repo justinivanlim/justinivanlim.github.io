@@ -14,14 +14,15 @@ This directory inside the `justinivanlim.github.io` repository hosts the GitHub 
 
 ```text
 theo-13-narrative/
-├── index.html   Semantic HTML5 reading layout (work-in-progress placeholder)
-├── styles.css   Layered CSS rules, typography scale, light/dark tokens, and print styles
+├── index.html   Semantic HTML5 hybrid editorial layout (work-in-progress placeholder)
+├── styles.css   Layered CSS rules, typography scale, dark/light tokens, and print styles
+├── script.js    Theme toggle, popover focus return, and discernment checklist state
 └── README.md    Project documentation and authorship disclosure
 ```
 
 ## Local Preview & Deployment
 
-This is a zero-build static HTML and CSS site with no external dependencies, JavaScript, or bundlers:
+This is a zero-build static HTML, CSS, and vanilla JavaScript site with no external dependencies or bundlers:
 
 - **Local preview:** Open `index.html` directly in a web browser or serve this directory with any static HTTP server (for example, `python3 -m http.server` inside `theo-13-narrative/`).
 - **Deployment:** Changes committed and pushed to the `justinivanlim.github.io` repository are published automatically via GitHub Pages.

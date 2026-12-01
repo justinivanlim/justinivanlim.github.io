@@ -1,0 +1,132 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const themeRadios = document.querySelectorAll('input[name="theme-mode"]');
+  const checkboxes = document.querySelectorAll(".check-input");
+  const progressBar = document.getElementById("checklist-progress");
+  const countLabel = document.getElementById("checklist-count");
+  const takeaway = document.getElementById("checklist-takeaway");
+  const resetButton = document.getElementById("checklist-reset");
+
+  const applyTheme = (mode, persist = true) => {
+    const resolved = mode === "light" ? "light" : "dark";
+    root.setAttribute("data-theme", resolved);
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute("content", resolved);
+    }
+    themeRadios.forEach((radio) => {
+      radio.checked = radio.value === resolved;
+    });
+    if (persist) {
+      try {
+        localStorage.setItem("theo13-theme", resolved);
+      } catch (_) {}
+    }
+  };
+
+  const initialTheme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  applyTheme(initialTheme, false);
+
+  themeRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) {
+        applyTheme(radio.value, true);
+      }
+    });
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theo13-theme" && (event.newValue === "light" || event.newValue === "dark")) {
+      applyTheme(event.newValue, false);
+    }
+  });
+
+  /* Return focus to the mention trigger when closing a native popover via its Close button */
+  let lastTrigger = null;
+  document.querySelectorAll(".mention-trigger[popovertarget]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      lastTrigger = trigger;
+    });
+  });
+
+  document.querySelectorAll(".popover-close[popovertarget]").forEach((closeBtn) => {
+    closeBtn.addEventListener("click", () => {
+      const targetId = closeBtn.getAttribute("popovertarget");
+      const matchingTrigger =
+        lastTrigger && lastTrigger.getAttribute("popovertarget") === targetId
+          ? lastTrigger
+          : document.querySelector(`.mention-trigger[popovertarget="${targetId}"]`);
+      if (matchingTrigger) {
+        requestAnimationFrame(() => matchingTrigger.focus());
+      }
+    });
+  });
+
+  /* Fallback for browsers lacking CSS :has() */
+  if (!CSS.supports("selector(:has(*))")) {
+    const reframeSwitcher = document.querySelector(".reframe-switcher");
+    const frameRadios = document.querySelectorAll('input[name="narrative-frame"]');
+    const syncFrame = () => {
+      if (!reframeSwitcher) return;
+      const checked = document.querySelector('input[name="narrative-frame"]:checked');
+      reframeSwitcher.classList.toggle("is-old", !checked || checked.value === "old");
+      reframeSwitcher.classList.toggle("is-new", checked && checked.value === "new");
+    };
+    frameRadios.forEach((r) => r.addEventListener("change", syncFrame));
+    syncFrame();
+
+    const flagsModule = document.querySelector(".flags-module");
+    const lensRadios = document.querySelectorAll('input[name="flag-lens"]');
+    const syncLens = () => {
+      if (!flagsModule) return;
+      const checked = document.querySelector('input[name="flag-lens"]:checked');
+      const val = checked ? checked.value : "all";
+      flagsModule.classList.remove("lens-dignity", "lens-conscience", "lens-friendship");
+      if (val !== "all") {
+        flagsModule.classList.add(`lens-${val}`);
+      }
+    };
+    lensRadios.forEach((r) => r.addEventListener("change", syncLens));
+    syncLens();
+  }
+
+  /* 6-item practical discernment checklist progress and live reflection takeaway */
+  const updateChecklist = () => {
+    if (!progressBar || !countLabel || !takeaway) return;
+    const total = checkboxes.length;
+    let checked = 0;
+    checkboxes.forEach((box) => {
+      if (box.checked) {
+        checked += 1;
+      }
+    });
+
+    progressBar.value = checked;
+    countLabel.textContent = `${checked} of ${total} checked`;
+
+    if (checked === 0) {
+      takeaway.textContent = "Select any statement above to preview how reflection feedback updates here.";
+    } else if (checked < 3) {
+      takeaway.textContent = "Early reflection checkpoint placeholder: a few habits are marked for closer attention.";
+    } else if (checked < total) {
+      takeaway.textContent = "Midpoint reflection checkpoint placeholder: several habits are active in your review.";
+    } else {
+      takeaway.textContent = "Full reflection checkpoint placeholder: all six discernment prompts are checked.";
+    }
+  };
+
+  checkboxes.forEach((box) => {
+    box.addEventListener("change", updateChecklist);
+  });
+
+  if (resetButton) {
+    resetButton.addEventListener("click", () => {
+      checkboxes.forEach((box) => {
+        box.checked = false;
+      });
+      updateChecklist();
+    });
+  }
+
+  updateChecklist();
+});
