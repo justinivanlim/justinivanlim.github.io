@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Theology 13 Narrative | Layout Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#post-title" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#post-title" class="site-title">Theology 13 Narrative</a>
+      <nav aria-label="Post sections">
+        <a href="#story">Story</a>
+        <a href="#old-vs-new">Old vs. New</a>
+        <a href="#flags">Flags</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reading-lane">
+    <article>
+      <header class="post-header" id="story">
+        <h1 id="post-title" tabindex="-1">Work in progress: Blog post title placeholder</h1>
+        <p class="post-meta">By Group Author Placeholder | November 25, 2026 | Active layout mockup awaiting student-authored narrative</p>
+      </header>
+
+      <section class="story-lead" aria-label="Opening narrative placeholder">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat <button type="button" class="footnote-trigger" popovertarget="note-1" aria-label="Open theological note 1">[Note 1]</button>. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+        </p>
+        <p>
+          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Integer nec odio praesent libero, sed cursus ante dapibus diam, sed nisi nulla quis sem at nibh elementum imperdiet <button type="button" class="footnote-trigger" popovertarget="note-2" aria-label="Open theological note 2">[Note 2]</button>. Duis sagittis ipsum praesent mauris fusce nec tellus sed augue semper porta.
+        </p>
+      </section>
+
+      <div id="note-1" class="footnote-popover" popover="auto" role="note" aria-labelledby="note-1-title">
+        <div class="popover-head">
+          <strong id="note-1-title">Theological note 1 placeholder</strong>
+          <button type="button" class="popover-close" popovertarget="note-1" popovertargetaction="hide" aria-label="Close note 1">Close</button>
+        </div>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder space for a Part 3 theological concept, primary reference, and concise citation.</p>
+      </div>
+
+      <div id="note-2" class="footnote-popover" popover="auto" role="note" aria-labelledby="note-2-title">
+        <div class="popover-head">
+          <strong id="note-2-title">Theological note 2 placeholder</strong>
+          <button type="button" class="popover-close" popovertarget="note-2" popovertargetaction="hide" aria-label="Close note 2">Close</button>
+        </div>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Placeholder space for secondary commentary and deeper theological grounding.</p>
+      </div>
+
+      <section id="old-vs-new" class="editorial-section narrative-switch" aria-labelledby="old-vs-new-heading">
+        <h2 id="old-vs-new-heading">Reframing the narrative</h2>
+        <p class="section-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Switch between the two frames below to preview the counter-narrative layout slot.</p>
+
+        <div class="segmented-control" role="radiogroup" aria-label="Choose narrative frame">
+          <label class="segment-option" for="narrative-old">
+            <input type="radio" id="narrative-old" name="narrative-frame" value="old" checked>
+            <span>The old narrative</span>
+          </label>
+          <label class="segment-option" for="narrative-new">
+            <input type="radio" id="narrative-new" name="narrative-frame" value="new">
+            <span>The new narrative</span>
+          </label>
+        </div>
+
+        <div class="narrative-panels">
+          <div class="narrative-panel panel-old">
+            <h3 class="panel-heading">The old narrative</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa vestibulum lacinia arcu eget nulla, class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+          </div>
+          <div class="narrative-panel panel-new">
+            <h3 class="panel-heading">The new narrative</h3>
+            <p>Curabitur sodales ligula in libero sed dignissim lacinia nunc. Placeholder slot reserved for the group's concise two-sentence counter-narrative statement.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="flags" class="editorial-section flags-section" aria-labelledby="flags-heading">
+        <h2 id="flags-heading">Green flags and red flags</h2>
+        <p class="section-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Filter the comparison pairs by theme to inspect scannable relational standards.</p>
+
+        <div class="segmented-control lens-filter" role="radiogroup" aria-label="Filter flags by theme">
+          <label class="segment-option" for="lens-all">
+            <input type="radio" id="lens-all" name="flag-lens" value="all" checked>
+            <span>All</span>
+          </label>
+          <label class="segment-option" for="lens-dignity">
+            <input type="radio" id="lens-dignity" name="flag-lens" value="dignity">
+            <span>Dignity</span>
+          </label>
+          <label class="segment-option" for="lens-conscience">
+            <input type="radio" id="lens-conscience" name="flag-lens" value="conscience">
+            <span>Conscience</span>
+          </label>
+          <label class="segment-option" for="lens-friendship">
+            <input type="radio" id="lens-friendship" name="flag-lens" value="friendship">
+            <span>Friendship</span>
+          </label>
+        </div>
+
+        <div class="flags-grid">
+          <div class="flags-column-headers" aria-hidden="true">
+            <span class="col-head col-head-green">Green flags</span>
+            <span class="col-head col-head-red">Red flags</span>
+          </div>
+
+          <div class="flag-pair" data-lens="dignity">
+            <div class="flag-cell flag-green">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Dignity placeholder</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="flag-cell flag-red">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Dignity placeholder</h3>
+              <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+          </div>
+
+          <div class="flag-pair" data-lens="conscience">
+            <div class="flag-cell flag-green">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Conscience placeholder</h3>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            </div>
+            <div class="flag-cell flag-red">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Conscience placeholder</h3>
+              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+          </div>
+
+          <div class="flag-pair" data-lens="friendship">
+            <div class="flag-cell flag-green">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Friendship placeholder</h3>
+              <p>Integer nec odio praesent libero, sed cursus ante dapibus diam, sed nisi nulla quis sem at nibh elementum imperdiet.</p>
+            </div>
+            <div class="flag-cell flag-red">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Friendship placeholder</h3>
+              <p>Duis sagittis ipsum praesent mauris fusce nec tellus sed augue semper porta mauris massa vestibulum lacinia.</p>
+            </div>
+          </div>
+
+          <div class="flag-pair" data-lens="dignity">
+            <div class="flag-cell flag-green">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">+</span> Green flag: Presence placeholder</h3>
+              <p>Curabitur tortor pellentesque nibh aenean quam in scelerisque sem at dolor maecenas mattis sed convallis tristique.</p>
+            </div>
+            <div class="flag-cell flag-red">
+              <h3 class="flag-label"><span class="flag-marker" aria-hidden="true">x</span> Red flag: Presence placeholder</h3>
+              <p>Proin ut ligula vel nunc egestas porttitor morbi lectus risus iaculis vel suscipit quis luctus non massa.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <figure class="quote-block">
+        <blockquote>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce ac turpis quis ligula lacinia aliquet mauris ipsum nulla metus metus ullamcorper vel tincidunt sed euismod in nibh.</p>
+        </blockquote>
+        <figcaption>Placeholder Author, <cite>Placeholder Work Title</cite></figcaption>
+      </figure>
+
+      <section id="checklist" class="editorial-section checklist-section" aria-labelledby="checklist-heading">
+        <h2 id="checklist-heading">Practical discernment checklist</h2>
+        <p class="section-intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Check the placeholder prompts below to preview progress tracking and reflection feedback.</p>
+
+        <fieldset class="checklist-fieldset">
+          <legend>Reflection prompts placeholder</legend>
+
+          <div class="check-item">
+            <input type="checkbox" id="check-1" name="discernment" value="1">
+            <label for="check-1">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="check-2" name="discernment" value="2">
+            <label for="check-2">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="check-3" name="discernment" value="3">
+            <label for="check-3">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="check-4" name="discernment" value="4">
+            <label for="check-4">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="check-5" name="discernment" value="5">
+            <label for="check-5">Integer nec odio praesent libero, sed cursus ante dapibus diam sed nisi nulla.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="check-6" name="discernment" value="6">
+            <label for="check-6">Curabitur sodales ligula in libero sed dignissim lacinia nunc curabitur tortor.</label>
+          </div>
+        </fieldset>
+
+        <div class="checklist-status">
+          <div class="progress-row">
+            <label for="checklist-progress" class="progress-label">Checklist progress</label>
+            <span id="checklist-count" class="progress-count">0 of 6 checked</span>
+          </div>
+          <progress id="checklist-progress" value="0" max="6">0 of 6</progress>
+          <p id="checklist-takeaway" class="checklist-takeaway" aria-live="polite">
+            Placeholder reflection note: Check any items above to preview how a calm takeaway summary updates.
+          </p>
+          <button type="button" id="checklist-reset" class="reset-button">Reset checklist</button>
+        </div>
+
+        <details class="mentor-note">
+          <summary>Reading this for a friend?</summary>
+          <div class="mentor-note-body">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder guidance tailored for peers, older siblings, and young mentors walking alongside a friend.</p>
+            <p>Quisque volutpat condimentum velit class aptent taciti sociosqu ad litora torquent per conubia nostra per inceptos himenaeos.</p>
+          </div>
+        </details>
+      </section>
+    </article>
+  </main>
+
+  <footer class="colophon">
+    <p>Local layout prototype awaiting student-authored prose. All written content, theological reflection, visual direction, and core messaging belong to the group; AI tools assist strictly with technical implementation.</p>
+  </footer>
+</body>
+</html>
