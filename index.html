@@ -1,46 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Personal GitHub Pages index and active project directory for justinivanlim.github.io.">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Personal GitHub Pages index and project directory for justinivanlim.github.io.">
   <title>justinivanlim.github.io</title>
+  <script>
+    try {
+      const saved = localStorage.getItem("theo13-theme");
+      const mode = saved === "light" || saved === "dark" ? saved : "dark";
+      document.documentElement.setAttribute("data-theme", mode);
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", mode);
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#page-title">Skip to main content</a>
+  <a class="skip-link visually-hidden" href="#page-title">Skip to main content</a>
 
-  <header class="site-header">
+  <header class="channel-header">
     <div class="header-inner">
-      <a class="site-title" href="./">justinivanlim.github.io</a>
-      <nav aria-label="Primary">
+      <a class="masthead-wordmark" href="./">justinivanlim.github.io</a>
+
+      <nav class="channel-nav" aria-label="Primary">
         <a href="#projects">Projects</a>
         <a href="#disclosure">Disclosure</a>
         <a href="https://github.com/justinivanlim/justinivanlim.github.io">Repository</a>
       </nav>
+
+      <fieldset class="segmented-control theme-switch">
+        <legend class="visually-hidden">Color theme</legend>
+        <input type="radio" name="theme-mode" id="theme-dark" value="dark" checked>
+        <label for="theme-dark">Dark</label>
+        <input type="radio" name="theme-mode" id="theme-light" value="light">
+        <label for="theme-light">Light</label>
+      </fieldset>
     </div>
   </header>
 
-  <main class="reading-lane">
-    <article>
-      <header class="page-header">
-        <h1 id="page-title" tabindex="-1">Personal GitHub Pages</h1>
-        <p class="subtitle">A collection of personal web projects published under justinivanlim.github.io.</p>
-      </header>
+  <main class="thread-lane">
+    <article class="thread-sheet" aria-labelledby="page-title">
+      <section class="thread-section lead-post">
+        <h1 id="page-title" class="post-title" tabindex="-1">Personal GitHub Pages</h1>
+        <p class="post-meta">justinivanlim.github.io · Static Web Projects · Directory</p>
+        <p>A collection of personal static web projects published under justinivanlim.github.io, built with clean HTML, layered CSS, and lightweight vanilla JavaScript.</p>
+      </section>
 
-      <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Active projects</h2>
-        <p>This repository currently hosts one active project directory:</p>
+      <section id="projects" class="thread-section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <p class="section-intro">This repository currently hosts one completed project directory:</p>
 
         <ul class="project-list">
-          <li class="project-item">
+          <li class="project-card">
             <div class="project-header">
-              <h3 class="project-name"><a href="./theo-13-narrative/">Theology 13 Narrative</a></h3>
-              <span class="project-meta">Work in progress · theo-13-narrative/</span>
+              <h3 class="project-name"><a href="./theo-13-narrative/">Theology 13 Narrative: Beyond the Avatar</a></h3>
+              <span class="project-meta">Completed · theo-13-narrative/</span>
             </div>
-            <p class="project-summary">Static HTML and CSS reading layout for the Theology 13 narrative output. Narrative content is solely student-authored, while AI tools assist strictly with website structure and presentation.</p>
+            <p class="project-summary">Interactive editorial narrative site for the Theology 13 course output on online gaming relationships, human dignity, formed conscience, and authentic love. All narrative content is solely student-authored, while AI tools assisted strictly with website structure and presentation.</p>
             <p class="project-links">
               <a href="./theo-13-narrative/">Open live site</a>
               <span class="link-sep" aria-hidden="true">/</span>
@@ -50,15 +71,17 @@
         </ul>
       </section>
 
-      <section id="disclosure" aria-labelledby="disclosure-heading">
+      <section id="disclosure" class="thread-section" aria-labelledby="disclosure-heading">
         <h2 id="disclosure-heading">AI-assistance disclosure</h2>
-        <p>Whenever AI tools are used to assist with website development, layout, or presentation in any project hosted here, that assistance is disclosed transparently within each project's own README and page colophon, clearly distinguishing human-authored content from AI-assisted implementation.</p>
+        <p class="prose-block">Whenever AI tools are used to assist with website development, layout, or presentation in any project hosted here, that assistance is disclosed transparently within each project's own README and page colophon, clearly distinguishing human-authored content from AI-assisted implementation.</p>
       </section>
     </article>
   </main>
 
   <footer class="colophon">
-    <p>Personal GitHub Pages directory for justinivanlim.github.io. Root page HTML and CSS presentation assisted with AI tools.</p>
+    <div class="colophon-inner">
+      <p>Personal GitHub Pages directory for justinivanlim.github.io. Root landing page HTML, CSS, and vanilla JavaScript presentation assisted with AI tools.</p>
+    </div>
   </footer>
 </body>
 </html>
